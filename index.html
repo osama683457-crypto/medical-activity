@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Activity – Design &amp; Graphic Studio</title>
+<meta name="description" content="Medical Activity – تصميم بوسترات وبرزنتيشنز وعلب أدوية وليبلات وفيديوهات AI لطلبة الصيدلة والطب والعلوم الصحية. High quality, low cost, fast order.">
+<meta property="og:title" content="Medical Activity – Design & Graphic Studio">
+<meta property="og:description" content="High quality 💯 Low cost 🤌 Fast order ⚡">
+<meta property="og:image" content="assets/logo-wide.jpg">
+<meta name="theme-color" content="#1D2048">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7FB; --dot:#D3D8E8; --ink:#1D2048; --muted:#5C6283; --line:#E2E5F0; --card:#fff;
+  --wa:#1FA855;
+  --rainbow:linear-gradient(90deg,#E8412C,#F28C28 20%,#F5C518 38%,#2DB37A 56%,#1E9BD7 76%,#7A3FC1);
+  --r-sm:8px; --r-md:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Readex Pro",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1E9BD7;outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:var(--r-sm);font-size:15px;color:var(--muted)}
+.nav a:hover{color:var(--ink);background:#E9ECF5}
+.lang{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.lang:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{position:relative;padding:56px 0 64px;text-align:center;
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;background-position:center top}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:80px;background:linear-gradient(transparent,var(--paper))}
+.stage{position:relative;display:inline-block;margin:8px auto 0;padding:14px;max-width:min(860px,100%)}
+.stage img{width:100%;mix-blend-mode:multiply;border-radius:4px}
+.sel{position:absolute;inset:0;border:1.5px solid #1E9BD7;pointer-events:none}
+.sel i{position:absolute;width:11px;height:11px;background:#fff;border:1.5px solid #1E9BD7}
+.sel i:nth-child(1){top:-6px;left:-6px}.sel i:nth-child(2){top:-6px;right:-6px}
+.sel i:nth-child(3){bottom:-6px;left:-6px}.sel i:nth-child(4){bottom:-6px;right:-6px}
+.sel i:nth-child(5){top:-6px;left:calc(50% - 6px)}.sel i:nth-child(6){bottom:-6px;left:calc(50% - 6px)}
+.sel b{position:absolute;top:-30px;left:-1.5px;background:#1E9BD7;color:#fff;font-size:12px;font-weight:500;padding:3px 9px;border-radius:4px 4px 0 0;direction:ltr}
+.sel .rot{position:absolute;top:-34px;left:calc(50% - 1px);width:1.5px;height:28px;background:#1E9BD7}
+.sel .rot::before{content:"";position:absolute;top:-5px;left:-4.5px;width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid #1E9BD7}
+@media (prefers-reduced-motion:no-preference){
+  .sel{animation:sel 1.1s cubic-bezier(.2,.8,.2,1) .25s both}
+  @keyframes sel{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(-40px -20px -20px -20px)}}
+}
+.lede{max-width:34em;margin:22px auto 0;font-size:19px;color:var(--muted);position:relative;z-index:1}
+.slogan{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 0;padding:0;list-style:none;direction:ltr;position:relative;z-index:1}
+.slogan li{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:7px 18px;font-weight:600;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.slogan li:nth-child(2){transform:rotate(-2deg)}
+.slogan li:nth-child(3){transform:rotate(1.5deg)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 26px;font-size:16px;border:1.5px solid var(--ink);cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-wa:hover{background:#178A45;border-color:#178A45}
+.btn-line{background:#fff}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+/* sections */
+section{padding:72px 0}
+.h2{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0;font-weight:700;display:inline-block;position:relative;padding-bottom:12px}
+.h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:72px;height:6px;border-radius:6px;background:var(--rainbow)}
+.sub{color:var(--muted);margin:12px 0 0;max-width:40em}
+
+/* filters */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:28px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip span{font-size:12px;background:#EEF0F7;color:var(--muted);border-radius:999px;padding:1px 8px;font-weight:600}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip[aria-pressed="true"] span{background:rgba(255,255,255,.18);color:#fff}
+
+/* grid */
+.grid{columns:4 260px;column-gap:18px;margin-top:22px}
+.item{break-inside:avoid;margin:0 0 18px;display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 8px 12px;cursor:zoom-in}
+.item:hover{border-color:#B9BFD6}
+.item .ph{position:relative;border-radius:var(--r-sm);overflow:hidden;background:#EEF0F7}
+.item img{width:100%;height:auto}
+.item .cap{display:block;padding:10px 6px 0;font-size:15px;font-weight:500;line-height:1.4}
+.item .cat{display:block;padding:2px 6px 0;font-size:13px;color:var(--muted)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play svg{width:58px;height:58px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.item[hidden]{display:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:36px 0 0;padding:0;list-style:none;counter-reset:s;border-top:1.5px solid var(--ink)}
+.steps li{counter-increment:s;padding:26px 24px 8px 0;position:relative}
+[dir=ltr] .steps li{padding:26px 24px 8px 0}
+[dir=rtl] .steps li{padding:26px 0 8px 24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:19px;margin-top:-49px;margin-bottom:14px}
+.steps h3{margin:0 0 6px;font-size:20px}
+.steps p{margin:0;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--rainbow)}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact .h2::after{display:none}
+.contact .sub{color:#C5C9E4}
+.num{display:block;direction:ltr;font-size:clamp(34px,6vw,64px);font-weight:700;letter-spacing:.01em;text-decoration:none;line-height:1.1;margin-top:18px;background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+[dir=rtl] .num{margin-inline-start:auto;margin-inline-end:0}
+[dir=rtl] .num{margin-left:auto;margin-right:0}
+.contact .ctas{justify-content:flex-start;margin-top:0;flex-direction:column;align-items:stretch}
+.contact .btn{justify-content:center;padding:16px 26px;font-size:17px}
+.contact .btn-line{background:transparent;color:#fff;border-color:#fff}
+.contact .btn-line:hover{background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#9AA0C3;font-size:14px;padding:22px 0 90px;border-top:1px solid #2E3266}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* floating wa */
+.fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(20,120,60,.35)}
+.fab svg{width:30px;height:30px}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14162E;color:#fff}
+dialog.lb::backdrop{background:#14162E}
+.lb-in{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.lb-bar{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.lb-count{font-size:14px;color:#AEB3D6;direction:ltr}
+.lb-x{margin-inline-start:auto;background:#262A52;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;display:grid;place-items:center}
+.lb-x svg{width:22px;height:22px}
+.lb-media{position:relative;display:grid;place-items:center;min-height:0;padding:0 64px}
+.lb-media img,.lb-media video{max-width:100%;max-height:calc(100dvh - 170px);width:auto;height:auto;object-fit:contain;border-radius:6px;background:#fff}
+.lb-media video{background:#000}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#262A52;cursor:pointer;display:grid;place-items:center}
+.lb-nav:hover,.lb-x:hover{background:#353A6E}
+.lb-nav svg{width:24px;height:24px}
+.lb-prev{inset-inline-start:10px}.lb-next{inset-inline-end:10px}
+[dir=rtl] .lb-nav svg{transform:scaleX(-1)}
+.lb-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px 18px}
+.lb-title{font-weight:600;font-size:17px;margin:0}
+.lb-cat{color:#AEB3D6;font-size:14px;margin:0}
+.lb-acts{display:flex;gap:10px;margin-inline-start:auto;flex-wrap:wrap}
+.lb-acts .btn{padding:10px 20px;font-size:15px}
+.lb-acts .btn-line{background:transparent;color:#fff;border-color:#5A5F93}
+.lb-acts .btn-line:hover{background:#fff;color:var(--ink)}
+
+@media (max-width:860px){
+  .nav{display:none}
+  .lang{margin-inline-start:auto}
+  .steps{grid-template-columns:1fr;border-top:0;border-inline-start:1.5px solid var(--ink);margin-inline-start:22px}
+  .steps li,[dir=ltr] .steps li,[dir=rtl] .steps li{padding:0 0 30px 0;padding-inline-start:40px}
+  .steps li::before{position:absolute;inset-inline-start:-23px;top:-6px;margin:0}
+  .contact .wrap{grid-template-columns:1fr}
+  .lb-media{padding:0 8px}
+  .lb-media img,.lb-media video{max-height:calc(100dvh - 260px)}
+  .lb-nav{top:auto;bottom:-58px;transform:none}
+  .lb-foot{padding-top:70px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .grid{columns:2;column-gap:10px}
+  .item{margin-bottom:10px;padding:5px 5px 10px}
+  .item .cap{font-size:13.5px;padding:8px 4px 0}
+  .item .cat{font-size:12px;padding:2px 4px 0}
+  .hero{padding:36px 0 48px}
+  .lede{font-size:17px}
+  .brand span{display:none}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon-256.png" alt="" width="38" height="38"><span>Medical Activity</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" data-i18n="navWork"></a>
+      <a href="#order" data-i18n="navOrder"></a>
+      <a href="#contact" data-i18n="navContact"></a>
+    </nav>
+    <button class="lang" id="lang" type="button" lang="en">English</button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1 class="sr">Medical Activity – Design &amp; Graphic Studio</h1>
+    <div class="stage">
+      <img src="assets/logo-wide.jpg" alt="Medical Activity – Design & Graphic Studio" width="1600" height="704">
+      <div class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span class="rot"></span></div>
+    </div>
+    <p class="lede" data-i18n="lede"></p>
+    <ul class="slogan" aria-label="Slogan">
+      <li>High quality 💯</li><li>Low cost 🤌</li><li>Fast order ⚡</li>
+    </ul>
+    <div class="ctas">
+      <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span data-i18n="ctaWa"></span></a>
+      <a class="btn btn-line" href="tel:+201012556453"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="ctaCall"></span></a>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="workTitle"></h2>
+    <p class="sub" data-i18n="workSub"></p>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="order" style="padding-top:24px">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="orderTitle"></h2>
+    <ol class="steps">
+      <li><h3 data-i18n="s1t"></h3><p data-i18n="s1p"></p></li>
+      <li><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p></li>
+      <li><h3 data-i18n="s3t"></h3><p data-i18n="s3p"></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="h2" data-i18n="cTitle"></h2>
+      <p class="sub" data-i18n="cSub"></p>
+      <a class="num" href="tel:+201012556453">010 1255 6453</a>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span data-i18n="ctaWa"></span></a>
+      <a class="btn btn-line" href="tel:+201012556453"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="ctaCall"></span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Medical Activity – Design &amp; Graphic Studio</span><span dir="ltr">High quality 💯 Low cost 🤌 Fast order ⚡</span></div></footer>
+
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
+
+<dialog class="lb" id="lb" aria-label="Preview">
+  <div class="lb-in">
+    <div class="lb-bar"><span class="lb-count" id="lbCount"></span>
+      <button class="lb-x" id="lbX" type="button" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="lb-media" id="lbMedia">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" data-i18n-aria="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div id="lbSlot" style="display:contents"></div>
+      <button class="lb-nav lb-next" id="lbNext" type="button" data-i18n-aria="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="lb-foot">
+      <div><p class="lb-title" id="lbTitle"></p><p class="lb-cat" id="lbCat"></p></div>
+      <div class="lb-acts">
+        <a class="btn btn-line" id="lbFull" href="#" target="_blank" rel="noopener" data-i18n="fullSize"></a>
+        <a class="btn btn-wa" id="lbWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span data-i18n="orderLike"></span></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const ITEMS = [{"type": "image", "cat": "labels", "slug": "caffeinex-label-1", "en": "CaffeinEx eye cream label", "ar": "ليبل كريم العين CaffeinEx", "w": 640, "h": 137}, {"type": "image", "cat": "labels", "slug": "caffeinex-label-2", "en": "CaffeinEx eye cream label, wide", "ar": "ليبل CaffeinEx – النسخة العريضة", "w": 640, "h": 213}, {"type": "image", "cat": "labels", "slug": "zestora-labels", "en": "Zestora product labels sheet", "ar": "ليبلات منتجات Zestora", "w": 640, "h": 905}, {"type": "image", "cat": "labels", "slug": "jasmine-candle", "en": "Jasmine candle label", "ar": "ليبل شمعة Jasmine", "w": 640, "h": 448}, {"type": "image", "cat": "labels", "slug": "jasmine-body-butter", "en": "Jasmine body butter label", "ar": "ليبل Jasmine Body Butter", "w": 640, "h": 345}, {"type": "image", "cat": "presentations", "slug": "industrial-processes", "en": "Advanced industrial processes", "ar": "العمليات الصناعية المتقدمة", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "pharmacy-problem", "en": "The problem related to pharmacy field", "ar": "مشكلة في مجال الصيدلة", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "tumor-markers", "en": "Tumor markers – clinical case", "ar": "دلالات الأورام – حالة إكلينيكية", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "difficult-customer", "en": "Resolving an issue with an upset customer", "ar": "التعامل مع عميل غاضب", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "corporate-entrepreneurship", "en": "Corporate entrepreneurship – Google 20% time", "ar": "ريادة الأعمال المؤسسية – Google", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "nicotine-dependence", "en": "Nicotine dependence", "ar": "الاعتماد على النيكوتين", "w": 640, "h": 360}, {"type": "image", "cat": "brochures", "slug": "soliqua-outside", "en": "Soliqua brochure – outside", "ar": "بروشور Soliqua – الوجه الخارجي", "w": 640, "h": 453}, {"type": "image", "cat": "brochures", "slug": "soliqua-inside", "en": "Soliqua brochure – inside", "ar": "بروشور Soliqua – الوجه الداخلي", "w": 640, "h": 453}, {"type": "image", "cat": "brochures", "slug": "depression", "en": "Depression (MDD) brochure", "ar": "بروشور الاكتئاب", "w": 640, "h": 453}, {"type": "image", "cat": "posters", "slug": "garlic", "en": "Allium sativum – garlic", "ar": "الثوم Allium sativum", "w": 640, "h": 961}, {"type": "image", "cat": "posters", "slug": "cholesterol", "en": "Cholesterol: pros and cons", "ar": "الكوليسترول: مميزاته وعيوبه", "w": 640, "h": 896}, {"type": "image", "cat": "posters", "slug": "calcium-phosphorus", "en": "Calcium, phosphorus and dental health", "ar": "الكالسيوم والفوسفور وصحة الأسنان", "w": 640, "h": 905}, {"type": "image", "cat": "posters", "slug": "autonomic-nervous-system", "en": "The autonomic nervous system", "ar": "الجهاز العصبي الذاتي", "w": 640, "h": 907}, {"type": "image", "cat": "posters", "slug": "adrenaline", "en": "Adrenaline drug infographic", "ar": "إنفوجرافيك الأدرينالين", "w": 374, "h": 794}, {"type": "image", "cat": "posters", "slug": "rosme", "en": "Rosmè rosemary oil", "ar": "زيت الروزماري Rosmè", "w": 560, "h": 1400}, {"type": "image", "cat": "posters", "slug": "quinazoline", "en": "Quinazoline", "ar": "الكينازولين", "w": 640, "h": 800}, {"type": "image", "cat": "packaging", "slug": "lume-1", "en": "Lume caffeine eye cream box", "ar": "علبة كريم العين Lume", "w": 640, "h": 905}, {"type": "image", "cat": "packaging", "slug": "lume-2", "en": "Lume eye cream box – second layout", "ar": "علبة Lume – تصميم تاني", "w": 640, "h": 905}, {"type": "image", "cat": "packaging", "slug": "rosme-toner", "en": "Rosmè facial toner box", "ar": "علبة تونر Rosmè", "w": 640, "h": 640}, {"type": "image", "cat": "packaging", "slug": "rosme-hair-oil", "en": "Rosmè hair oil box", "ar": "علبة زيت شعر Rosmè", "w": 640, "h": 640}, {"type": "image", "cat": "packaging", "slug": "rosme-massage-oil", "en": "Rosmè body massage oil box", "ar": "علبة زيت مساج Rosmè", "w": 640, "h": 640}, {"type": "image", "cat": "packaging", "slug": "thymora-mouthwash-250", "en": "Thymora mouthwash 250 ml box", "ar": "علبة غسول فم Thymora 250 مل", "w": 640, "h": 842}, {"type": "image", "cat": "packaging", "slug": "thymora-mouthwash-60", "en": "Thymora mouthwash 60 ml box", "ar": "علبة غسول فم Thymora 60 مل", "w": 640, "h": 830}, {"type": "image", "cat": "packaging", "slug": "thymora-shampoo", "en": "Thymora shampoo box", "ar": "علبة شامبو Thymora", "w": 640, "h": 788}, {"type": "image", "cat": "packaging", "slug": "thymora-syrup", "en": "Thymora herbal syrup box", "ar": "علبة شراب Thymora العشبي", "w": 640, "h": 784}, {"type": "image", "cat": "packaging", "slug": "paraclam", "en": "Paraclam capsules box", "ar": "علبة كبسولات Paraclam", "w": 640, "h": 737}, {"type": "image", "cat": "reports", "slug": "isoquinoline-red", "en": "Isoquinoline – red cover", "ar": "غلاف Isoquinoline – أحمر", "w": 640, "h": 1022}, {"type": "image", "cat": "reports", "slug": "isoquinoline-blue", "en": "Isoquinoline – blue cover", "ar": "غلاف Isoquinoline – أزرق", "w": 640, "h": 1022}, {"type": "image", "cat": "reports", "slug": "pyridine", "en": "Pyridine", "ar": "غلاف Pyridine", "w": 640, "h": 1022}, {"type": "image", "cat": "reports", "slug": "diabetes-report", "en": "Diabetes mellitus educational report", "ar": "تقرير السكري التوعوي", "w": 640, "h": 828}, {"type": "image", "cat": "reports", "slug": "psa-case-study", "en": "PSA as a tumor marker – case study", "ar": "كيس ستادي PSA", "w": 640, "h": 1022}, {"type": "image", "cat": "frames", "slug": "qtern-frame", "en": "Qtern photo frame", "ar": "فريم تصوير Qtern", "w": 640, "h": 480}, {"type": "image", "cat": "frames", "slug": "foundayo-frame", "en": "Foundayo photo frame", "ar": "فريم تصوير Foundayo", "w": 640, "h": 480}, {"type": "image", "cat": "frames", "slug": "synjardy-frame-1", "en": "Synjardy photo frame", "ar": "فريم تصوير Synjardy", "w": 640, "h": 478}, {"type": "image", "cat": "frames", "slug": "synjardy-frame-2", "en": "Synjardy photo frame – playful", "ar": "فريم Synjardy – ستايل مرح", "w": 640, "h": 478}, {"type": "video", "cat": "videos", "slug": "foundayo-ad", "en": "Foundayo character ad", "ar": "إعلان Foundayo بشخصية كرتونية", "w": 640, "h": 360}, {"type": "video", "cat": "videos", "slug": "liraglutide-moa", "en": "Liraglutide mechanism animation", "ar": "أنيميشن آلية عمل Liraglutide", "w": 640, "h": 360}, {"type": "video", "cat": "videos", "slug": "qtern-moa", "en": "Qtern dual action animation", "ar": "أنيميشن Qtern – الكلى والبنكرياس", "w": 640, "h": 360}, {"type": "video", "cat": "videos", "slug": "qtern-launch", "en": "Qtern product reveal", "ar": "إعلان إطلاق Qtern", "w": 640, "h": 360}];
+const PHONE = "201012556453";
+const CATS = [
+  ["all","كل الشغل","All work"],
+  ["posters","بوسترات","Posters"],
+  ["presentations","برزنتيشنز","Presentations"],
+  ["packaging","علب أدوية ومنتجات","Medicine & product boxes"],
+  ["labels","ليبلات","Labels"],
+  ["brochures","بروشورات","Brochures"],
+  ["reports","تقارير وأغلفة أبحاث","Reports & covers"],
+  ["frames","فريمات تصوير","Photo frames"],
+  ["videos","فيديوهات AI","AI videos"]
+];
+const T = {
+ ar:{navWork:"شغلنا",navOrder:"طريقة الطلب",navContact:"تواصل",
+  lede:"بنصمّم أنشطة ومشاريع طلبة الصيدلة والطب والعلوم الصحية: بوسترات، برزنتيشنز، علب أدوية، ليبلات، بروشورات وفيديوهات AI.",
+  ctaWa:"اطلب على واتساب",ctaCall:"اتصل بينا",
+  workTitle:"شغلنا",workSub:"{n} نموذج من شغل اتسلّم فعلاً. دوس على أي تصميم علشان تشوفه كبير.",
+  orderTitle:"تطلب إزاي؟",
+  s1t:"ابعتلنا على واتساب",s1p:"قولّنا الموضوع واسم الدكتور ونوع الشغل: بوستر، برزنتيشن، علبة أو فيديو. ولو معاك داتا أو صور ابعتها.",
+  s2t:"بنصمّم وبتراجع",s2p:"بنبعتلك التصميم تشوفه، وأي تعديل محتاجه بنظبطه.",
+  s3t:"بتستلم الملف النهائي",s3p:"بتستلم الملف جاهز للطباعة أو للرفع على المنصة.",
+  cTitle:"عندك نشاط أو مشروع؟",cSub:"كلّمنا واتساب أو اتصل، وابعت تفاصيل المطلوب.",
+  close:"إغلاق",prev:"السابق",next:"التالي",fullSize:"افتح بالحجم الكامل",orderLike:"عايز تصميم زي ده",
+  waMsg:"أهلاً Medical Activity، عايز أطلب تصميم",waLike:"أهلاً Medical Activity، عايز تصميم زي: ",lang:"English"},
+ en:{navWork:"Work",navOrder:"How to order",navContact:"Contact",
+  lede:"We design coursework for pharmacy, medical and health-science students: posters, presentations, medicine boxes, labels, brochures and AI videos.",
+  ctaWa:"Order on WhatsApp",ctaCall:"Call us",
+  workTitle:"Our work",workSub:"{n} pieces we have delivered. Tap any design to see it full size.",
+  orderTitle:"How to order",
+  s1t:"Message us on WhatsApp",s1p:"Tell us the topic, your doctor's name and what you need: a poster, presentation, box or video. Send any data or images you have.",
+  s2t:"We design, you review",s2p:"We send you the design to check and adjust anything you need changed.",
+  s3t:"Get your final file",s3p:"You receive the file ready to print or upload.",
+  cTitle:"Got an activity or project due?",cSub:"Message us on WhatsApp or call, and send the details of what you need.",
+  close:"Close",prev:"Previous",next:"Next",fullSize:"Open full size",orderLike:"Order one like this",
+  waMsg:"Hi Medical Activity, I'd like to order a design",waLike:"Hi Medical Activity, I'd like a design like: ",lang:"عربي"}
+};
+let lang="ar", filter="all", view=[], cur=0;
+const $=s=>document.querySelector(s);
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+const catName=c=>{const x=CATS.find(k=>k[0]===c);return lang==="ar"?x[1]:x[2]};
+
+function renderChips(){
+  const box=$("#chips");box.innerHTML="";
+  CATS.forEach(([k])=>{
+    const n=k==="all"?ITEMS.length:ITEMS.filter(i=>i.cat===k).length;
+    const b=document.createElement("button");b.type="button";b.className="chip";
+    b.setAttribute("aria-pressed",k===filter);b.innerHTML=catName(k)+" <span>"+n+"</span>";
+    b.onclick=()=>{filter=k;renderChips();applyFilter()};box.appendChild(b);
+  });
+}
+function renderGrid(){
+  const g=$("#grid");g.innerHTML="";
+  ITEMS.forEach((it,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="item";b.dataset.i=i;b.dataset.cat=it.cat;
+    const title=lang==="ar"?it.ar:it.en;
+    b.innerHTML='<span class="ph"><img loading="lazy" decoding="async" src="assets/thumb/'+it.slug+'.jpg" width="'+it.w+'" height="'+it.h+'" alt="'+title.replace(/"/g,"&quot;")+'">'+(it.type==="video"?'<span class="play"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(20,22,46,.72)"/><path d="M26 20l20 12-20 12z" fill="#fff"/></svg></span>':"")+'</span><span class="cap">'+title+'</span><span class="cat">'+catName(it.cat)+'</span>';
+    b.onclick=()=>openLb(i);g.appendChild(b);
+  });
+  applyFilter();
+}
+function applyFilter(){
+  document.querySelectorAll(".item").forEach(el=>{el.hidden=!(filter==="all"||el.dataset.cat===filter)});
+}
+function setLang(l){
+  lang=l;const d=T[l];
+  document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=d[el.dataset.i18n].replace("{n}",ITEMS.length)});
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>el.setAttribute("aria-label",d[el.dataset.i18nAria]));
+  document.querySelectorAll("[data-wa]").forEach(el=>el.href=wa(d.waMsg));
+  const lb=$("#lang");lb.textContent=d.lang;lb.lang=l==="ar"?"en":"ar";
+  renderChips();renderGrid();
+  if($("#lb").open)showLb();
+  try{localStorage.setItem("ma-lang",l)}catch(e){}
+}
+function openLb(i){
+  view=ITEMS.map((x,k)=>k).filter(k=>filter==="all"||ITEMS[k].cat===filter);
+  cur=Math.max(0,view.indexOf(i));
+  const lb=$("#lb");if(!lb.open)lb.showModal();showLb();
+}
+function showLb(){
+  const it=ITEMS[view[cur]],d=T[lang],slot=$("#lbSlot");
+  const title=lang==="ar"?it.ar:it.en;
+  slot.innerHTML=it.type==="video"
+    ?'<video src="assets/video/'+it.slug+'.mp4" poster="assets/thumb/'+it.slug+'.jpg" controls autoplay playsinline></video>'
+    :'<img src="assets/full/'+it.slug+'.jpg" alt="'+title.replace(/"/g,"&quot;")+'">';
+  $("#lbTitle").textContent=title;$("#lbCat").textContent=catName(it.cat);
+  $("#lbCount").textContent=(cur+1)+" / "+view.length;
+  $("#lbFull").href=it.type==="video"?"assets/video/"+it.slug+".mp4":"assets/full/"+it.slug+".jpg";
+  $("#lbWa").href=wa(d.waLike+it.en);
+  const multi=view.length>1;$("#lbPrev").hidden=!multi;$("#lbNext").hidden=!multi;
+}
+function step(n){cur=(cur+n+view.length)%view.length;showLb()}
+function closeLb(){const v=$("#lbSlot video");if(v)v.pause();$("#lbSlot").innerHTML="";$("#lb").close()}
+$("#lbPrev").onclick=()=>step(-1);$("#lbNext").onclick=()=>step(1);$("#lbX").onclick=closeLb;
+$("#lb").addEventListener("cancel",e=>{e.preventDefault();closeLb()});
+$("#lb").addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")step(lang==="ar"?-1:1);
+  if(e.key==="ArrowLeft")step(lang==="ar"?1:-1);
+});
+let tx=null;
+$("#lbMedia").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+$("#lbMedia").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>50){const fwd=dx<0;step((lang==="ar"?!fwd:fwd)?1:-1)}});
+$("#lang").onclick=()=>setLang(lang==="ar"?"en":"ar");
+let saved="ar";try{saved=localStorage.getItem("ma-lang")||"ar"}catch(e){}
+setLang(saved==="en"?"en":"ar");
+</script>
+</body>
+</html>
