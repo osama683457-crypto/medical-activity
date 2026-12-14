@@ -87,10 +87,12 @@ section{padding:72px 0}
 .work .h2::after{inset-inline-start:calc(50% - 36px)}
 .work .sub{margin-inline:auto}
 .work .chips{justify-content:safe center}
+.filterbar{position:sticky;top:64px;z-index:10;background:rgba(246,247,251,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:18px -20px 0;padding:0 20px}
+@media (min-width:861px){.work .chips{flex-wrap:wrap;overflow:visible}}
 .work .grid{text-align:start}
 
 /* filters */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:28px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 -2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .chip span{font-size:12px;background:#EEF0F7;color:var(--muted);border-radius:999px;padding:1px 8px;font-weight:600}
@@ -99,11 +101,13 @@ section{padding:72px 0}
 .chip[aria-pressed="true"] span{background:rgba(255,255,255,.18);color:#fff}
 
 /* grid */
-.grid{columns:4 260px;column-gap:18px;margin-top:22px}
-.item{break-inside:avoid;margin:0 0 18px;display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 8px 12px;cursor:zoom-in}
+.grid{display:flex;gap:18px;align-items:flex-start;margin-top:14px;scroll-margin-top:130px}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.item{margin:0;display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 8px 12px;cursor:zoom-in}
 .item:hover{border-color:#B9BFD6}
-.item .ph{position:relative;border-radius:var(--r-sm);overflow:hidden;background:#EEF0F7}
-.item img{width:100%;height:auto}
+.item .ph{position:relative;display:block;border-radius:var(--r-sm);overflow:hidden;background:#E9ECF4}
+.item img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.item .more{position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.95));pointer-events:none}
 .item .cap{display:block;padding:10px 6px 0;font-size:15px;font-weight:500;line-height:1.4}
 .item .cat{display:block;padding:2px 6px 0;font-size:13px;color:var(--muted)}
 .play{position:absolute;inset:0;display:grid;place-items:center}
@@ -177,7 +181,7 @@ dialog.lb::backdrop{background:#14162E}
 }
 @media (max-width:520px){
   body{font-size:16px}
-  .grid{columns:2;column-gap:10px}
+  .grid,.col{gap:10px}
   .item{margin-bottom:10px;padding:5px 5px 10px}
   .item .cap{font-size:13.5px;padding:8px 4px 0}
   .item .cat{font-size:12px;padding:2px 4px 0}
@@ -229,7 +233,7 @@ dialog.lb::backdrop{background:#14162E}
   <div class="wrap">
     <h2 class="h2" data-i18n="workTitle"></h2>
     <p class="sub" data-i18n="workSub"></p>
-    <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
+    <div class="filterbar"><div class="chips" id="chips" role="toolbar" aria-label="Filter"></div></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -332,22 +336,33 @@ function renderChips(){
     const n=k==="all"?ITEMS.length:ITEMS.filter(i=>i.cat===k).length;
     const b=document.createElement("button");b.type="button";b.className="chip";
     b.setAttribute("aria-pressed",k===filter);b.innerHTML=catName(k)+" <span>"+n+"</span>";
-    b.onclick=()=>{filter=k;renderChips();applyFilter()};box.appendChild(b);
+    b.onclick=()=>{filter=k;renderChips();applyFilter();const gt=$("#grid").getBoundingClientRect().top;if(gt<140||gt>innerHeight*.7)$("#grid").scrollIntoView({block:"start"})};box.appendChild(b);
   });
 }
+const MAXR=1.45;
+let cards=[];
 function renderGrid(){
-  const g=$("#grid");g.innerHTML="";
-  ITEMS.forEach((it,i)=>{
-    const b=document.createElement("button");b.type="button";b.className="item";b.dataset.i=i;b.dataset.cat=it.cat;
-    const title=lang==="ar"?it.ar:it.en;
-    b.innerHTML='<span class="ph"><img loading="lazy" decoding="async" src="assets/thumb/'+it.slug+'.jpg" width="'+it.w+'" height="'+it.h+'" alt="'+title.replace(/"/g,"&quot;")+'">'+(it.type==="video"?'<span class="play"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(20,22,46,.72)"/><path d="M26 20l20 12-20 12z" fill="#fff"/></svg></span>':"")+'</span><span class="cap">'+title+'</span><span class="cat">'+catName(it.cat)+'</span>';
-    b.onclick=()=>openLb(i);g.appendChild(b);
+  cards=ITEMS.map((it,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="item";b.dataset.cat=it.cat;
+    const title=lang==="ar"?it.ar:it.en, r=Math.min(it.h/it.w,MAXR), cut=it.h/it.w>MAXR;
+    b.innerHTML='<span class="ph" style="aspect-ratio:'+it.w+'/'+Math.round(it.w*r)+'"><img loading="lazy" decoding="async" src="assets/thumb/'+it.slug+'.jpg" width="'+it.w+'" height="'+it.h+'" alt="'+title.replace(/"/g,"&quot;")+'">'+(cut?'<span class="more"></span>':'')+(it.type==="video"?'<span class="play"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(20,22,46,.72)"/><path d="M26 20l20 12-20 12z" fill="#fff"/></svg></span>':"")+'</span><span class="cap">'+title+'</span><span class="cat">'+catName(it.cat)+'</span>';
+    b.onclick=()=>openLb(i);
+    return {el:b,r:r,cat:it.cat};
   });
-  applyFilter();
+  layout();
 }
-function applyFilter(){
-  document.querySelectorAll(".item").forEach(el=>{el.hidden=!(filter==="all"||el.dataset.cat===filter)});
+function colCount(){const w=$("#grid").clientWidth;return w<560?2:w<900?3:4}
+let lastCols=0;
+function layout(){
+  const g=$("#grid"),n=colCount();lastCols=n;g.innerHTML="";
+  const cols=[],hs=[];
+  for(let k=0;k<n;k++){const c=document.createElement("div");c.className="col";g.appendChild(c);cols.push(c);hs.push(0)}
+  cards.filter(c=>filter==="all"||c.cat===filter).forEach(c=>{
+    let k=hs.indexOf(Math.min(...hs));cols[k].appendChild(c.el);hs[k]+=c.r+0.32;
+  });
 }
+function applyFilter(){layout()}
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(colCount()!==lastCols)layout()},150)});
 function setLang(l){
   lang=l;const d=T[l];
   document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
