@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(transparent,var(--paper))}
 .stage{position:relative;display:inline-block;margin:6px auto 0;padding:0;max-width:min(430px,100%)}
 .stage::before{content:"";position:absolute;inset:-12% -18%;background:radial-gradient(closest-side,#fff 62%,rgba(255,255,255,0));z-index:0}
-.stage img{position:relative;z-index:1;width:100%;mix-blend-mode:multiply}
+.stage img{position:relative;z-index:1;width:100%}
 .sel{position:absolute;inset:0;border:1.5px solid #1E9BD7;pointer-events:none}
 .sel i{position:absolute;width:11px;height:11px;background:#fff;border:1.5px solid #1E9BD7}
 .sel i:nth-child(1){top:-6px;left:-6px}.sel i:nth-child(2){top:-6px;right:-6px}
@@ -195,9 +195,68 @@ dialog.lb::backdrop{background:#14162E}
   section{padding:56px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- motion ---------- */
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-blobs i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;opacity:.16;will-change:transform}
+.bg-blobs i:nth-child(1){background:radial-gradient(closest-side,#E8412C,transparent);top:-20vmax;left:-15vmax;animation:blobA 28s ease-in-out infinite alternate}
+.bg-blobs i:nth-child(2){background:radial-gradient(closest-side,#1E9BD7,transparent);top:30vh;right:-20vmax;animation:blobB 34s ease-in-out infinite alternate}
+.bg-blobs i:nth-child(3){background:radial-gradient(closest-side,#F5C518,transparent);bottom:-25vmax;left:20vw;animation:blobA 40s ease-in-out infinite alternate-reverse}
+.bg-blobs i:nth-child(4){background:radial-gradient(closest-side,#7A3FC1,transparent);top:10vh;left:35vw;width:40vmax;height:40vmax;opacity:.1;animation:blobB 31s ease-in-out infinite alternate-reverse}
+@keyframes blobA{0%{transform:translate(0,0) scale(1)}50%{transform:translate(12vw,8vh) scale(1.15)}100%{transform:translate(-6vw,14vh) scale(.95)}}
+@keyframes blobB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-14vw,-6vh) scale(1.1)}100%{transform:translate(-4vw,10vh) scale(.9)}}
+.hero{overflow:hidden;animation:dots 40s linear infinite}
+@keyframes dots{to{background-position:22px 220px}}
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fl{position:absolute;left:var(--x);top:var(--y);width:var(--s);opacity:.6;animation:float var(--d) ease-in-out var(--dl) infinite alternate;will-change:transform}
+.fl svg{width:100%;height:auto;display:block}
+@keyframes float{0%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(14px,-22px) rotate(25deg)}66%{transform:translate(-12px,10px) rotate(-15deg)}100%{transform:translate(8px,24px) rotate(40deg)}}
+.hero .wrap{position:relative;z-index:1}
+/* entrance */
+.stage{animation:pop .9s cubic-bezier(.2,.9,.25,1.2) both}
+.stage img{animation:bob 6s ease-in-out 1s infinite}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.lede,.slogan li,.ctas .btn,.grp{animation:rise .7s ease both}
+.lede{animation-delay:.35s}
+.slogan li:nth-child(1){animation-delay:.5s}.slogan li:nth-child(2){animation-delay:.6s}.slogan li:nth-child(3){animation-delay:.7s}
+.hero .ctas .btn:nth-child(1){animation-delay:.8s}.hero .ctas .btn:nth-child(2){animation-delay:.88s}.grp{animation-delay:1s}
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.slogan li{transition:transform .2s}
+.slogan li:hover{transform:rotate(0) scale(1.06)}
+/* rainbow lines flow */
+.h2::after,.contact::before{background:linear-gradient(90deg,#E8412C,#F28C28,#F5C518,#2DB37A,#1E9BD7,#7A3FC1,#E8412C);background-size:200% 100%;animation:flow 4s linear infinite}
+.num{background:linear-gradient(90deg,#E8412C,#F28C28,#F5C518,#2DB37A,#1E9BD7,#7A3FC1,#E8412C);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+/* cards reveal + hover */
+.item{transition:transform .25s ease,box-shadow .25s ease,border-color .2s}
+.item:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(29,32,72,.12)}
+.item img{transition:transform .5s ease}
+.item:hover img{transform:scale(1.04)}
+.js .item.rv{opacity:0;transform:translateY(24px)}
+.js .item.rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .2s}
+.js .item.rv.in:hover{transform:translateY(-4px)}
+.chip{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:active{transform:scale(.95)}
+/* steps */
+.steps li::before{transition:transform .3s}
+.steps li:hover::before{transform:scale(1.12) rotate(-8deg)}
+/* whatsapp pulse */
+.fab::before,.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ping 2.4s ease-out infinite}
+.fab::after{animation-delay:1.2s}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(1.8);opacity:0}}
+.btn-wa{position:relative;overflow:hidden}
+.btn-wa::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.5s ease-in-out 1.5s infinite}
+@keyframes shine{0%{left:-60%}35%,100%{left:130%}}
+@media (max-width:520px){.fl-d{display:none}.fl{opacity:.5}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .item.rv{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
+<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/icon-256.png" alt="" width="38" height="38"><span>Medical Activity</span></a>
@@ -212,10 +271,11 @@ dialog.lb::backdrop{background:#14162E}
 
 <main>
 <div class="hero">
+  <div class="floaters" aria-hidden="true"><span class="fl" style="--x:6%;--y:18%;--s:64px;--d:14s;--dl:0s"><svg viewBox="0 0 60 28"><rect x="1" y="1" width="58" height="26" rx="13" fill="#E8412C"/><rect x="30" y="1" width="29" height="26" rx="13" fill="#fff" opacity=".55"/><rect x="30" y="1" width="1" height="26" fill="#E8412C"/></svg></span><span class="fl" style="--x:16%;--y:70%;--s:46px;--d:18s;--dl:-3s"><svg viewBox="0 0 52 60"><path d="M26 2l23 13v30L26 58 3 45V15z" fill="none" stroke="#1E9BD7" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="fl" style="--x:88%;--y:14%;--s:40px;--d:16s;--dl:-6s"><svg viewBox="0 0 50 44"><path d="M25 3l22 38H3z" fill="#F5C518"/></svg></span><span class="fl" style="--x:82%;--y:64%;--s:46px;--d:20s;--dl:-2s"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke="#7A3FC1" stroke-width="5"/></svg></span><span class="fl fl-d" style="--x:27%;--y:8%;--s:30px;--d:12s;--dl:-4s"><svg viewBox="0 0 40 40"><path d="M20 4v32M4 20h32" stroke="#2DB37A" stroke-width="7" stroke-linecap="round"/></svg></span><span class="fl fl-d" style="--x:70%;--y:6%;--s:58px;--d:22s;--dl:-8s"><svg viewBox="0 0 70 60"><path d="M15 45L35 15 55 45" stroke="#F28C28" stroke-width="3" fill="none"/><circle cx="15" cy="45" r="9" fill="#F28C28"/><circle cx="35" cy="15" r="11" fill="#F28C28" opacity=".8"/><circle cx="55" cy="45" r="7" fill="#F28C28" opacity=".6"/></svg></span><span class="fl fl-d" style="--x:93%;--y:40%;--s:30px;--d:15s;--dl:-5s"><svg viewBox="0 0 40 52"><path d="M20 2C20 2 4 22 4 33a16 16 0 0 0 32 0C36 22 20 2 20 2z" fill="#1E9BD7"/></svg></span><span class="fl" style="--x:3%;--y:48%;--s:30px;--d:10s;--dl:-1s"><svg viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#F5C518"/></svg></span><span class="fl fl-d" style="--x:12%;--y:90%;--s:80px;--d:19s;--dl:-7s"><svg viewBox="0 0 90 30"><path d="M4 20C20 4 40 26 56 12S82 6 86 10" stroke="#7A3FC1" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span><span class="fl" style="--x:64%;--y:86%;--s:24px;--d:11s;--dl:-3s"><svg viewBox="0 0 40 40"><path d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0z" fill="#E8412C"/></svg></span><span class="fl fl-d" style="--x:75%;--y:82%;--s:50px;--d:17s;--dl:-9s"><svg viewBox="0 0 60 28"><rect x="1" y="1" width="58" height="26" rx="13" fill="#1E9BD7"/><rect x="30" y="1" width="29" height="26" rx="13" fill="#fff" opacity=".55"/><rect x="30" y="1" width="1" height="26" fill="#1E9BD7"/></svg></span><span class="fl fl-d" style="--x:38%;--y:90%;--s:30px;--d:13s;--dl:-2s"><svg viewBox="0 0 50 44"><path d="M25 3l22 38H3z" fill="#2DB37A"/></svg></span></div>
   <div class="wrap">
     <h1 class="sr">Medical Activity – Design &amp; Graphic Studio</h1>
     <div class="stage">
-      <img src="assets/logo-wide.jpg" alt="Medical Activity – Design & Graphic Studio" width="1153" height="698">
+      <img src="assets/logo-wide.png" alt="Medical Activity – Design & Graphic Studio" width="900" height="545">
     </div>
     <p class="lede" data-i18n="lede"></p>
     <ul class="slogan" aria-label="Slogan">
@@ -360,6 +420,7 @@ function layout(){
   cards.filter(c=>filter==="all"||c.cat===filter).forEach(c=>{
     let k=hs.indexOf(Math.min(...hs));cols[k].appendChild(c.el);hs[k]+=c.r+0.32;
   });
+  if(typeof watch==='function')watch();
 }
 function applyFilter(){layout()}
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(colCount()!==lastCols)layout()},150)});
@@ -404,6 +465,10 @@ $("#lbMedia").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passiv
 $("#lbMedia").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
   if(Math.abs(dx)>50){const fwd=dx<0;step((lang==="ar"?!fwd:fwd)?1:-1)}});
 $("#lang").onclick=()=>setLang(lang==="ar"?"en":"ar");
+
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"}):null;
+function watch(){if(!io){document.querySelectorAll(".item").forEach(x=>x.classList.add("in"));return}
+  document.querySelectorAll(".col").forEach(col=>[...col.children].forEach((el,k)=>{if(!el.classList.contains("in")){el.classList.add("rv");el.style.transitionDelay=(k%3)*0.05+"s";io.observe(el)}}))}
 let saved="ar";try{saved=localStorage.getItem("ma-lang")||"ar"}catch(e){}
 setLang(saved==="en"?"en":"ar");
 </script>
