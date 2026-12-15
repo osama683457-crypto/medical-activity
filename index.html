@@ -264,6 +264,30 @@ dialog.lb::backdrop{background:#14162E}
 .btn-wa::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.5s ease-in-out 1.5s infinite}
 @keyframes shine{0%{left:-60%}35%,100%{left:130%}}
 @media (max-width:520px){.fl-d{display:none}.fl{opacity:.5}}
+
+/* ---------- soft outer glow ---------- */
+:root{--glow:0 6px 22px rgba(29,32,72,.10),0 2px 6px rgba(29,32,72,.06);--glow-hi:0 14px 34px rgba(29,32,72,.16),0 3px 10px rgba(29,32,72,.08)}
+.top{box-shadow:0 4px 18px rgba(29,32,72,.06)}
+.item{box-shadow:var(--glow);border-color:rgba(226,229,240,.8)}
+.item:hover,.js .item.rv.in:hover{box-shadow:var(--glow-hi)}
+.item .ph{box-shadow:0 2px 8px rgba(29,32,72,.08)}
+.chip{box-shadow:0 3px 12px rgba(29,32,72,.08)}
+.chip[aria-pressed="true"]{box-shadow:0 6px 18px rgba(29,32,72,.28)}
+.lang{box-shadow:0 3px 12px rgba(29,32,72,.10)}
+.btn{box-shadow:var(--glow)}
+.btn-wa{box-shadow:0 8px 24px rgba(31,168,85,.35),0 2px 6px rgba(31,168,85,.25)}
+.btn-wa:hover{box-shadow:0 12px 30px rgba(31,168,85,.45)}
+.slogan li{box-shadow:2px 2px 0 var(--ink),0 8px 20px rgba(29,32,72,.12)}
+.stage img{filter:drop-shadow(0 10px 22px rgba(122,63,193,.18)) drop-shadow(0 4px 10px rgba(232,65,44,.12))}
+.steps li::before{box-shadow:0 6px 16px rgba(29,32,72,.30)}
+.contact .btn-line{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab{box-shadow:0 8px 26px rgba(31,168,85,.45)}
+.grp{text-shadow:0 2px 10px rgba(31,168,85,.18)}
+.h2{text-shadow:0 4px 18px rgba(29,32,72,.10)}
+.h2::after{box-shadow:0 3px 10px rgba(122,63,193,.35)}
+.lb-media img,.lb-media video{box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-nav,.lb-x{box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.filterbar{box-shadow:0 8px 16px -12px rgba(29,32,72,.18)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .item.rv{opacity:1;transform:none}
