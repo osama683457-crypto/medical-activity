@@ -6,8 +6,16 @@
 <title>Medical Activity – Design &amp; Graphic Studio</title>
 <meta name="description" content="Medical Activity – تصميم بوسترات وبرزنتيشنز وتقارير وعلب منتجات وليبلات وفيديوهات AI لطلبة كل الكليات. High quality, low cost, fast order.">
 <meta property="og:title" content="Medical Activity – Design & Graphic Studio">
-<meta property="og:description" content="High quality 💯 Low cost 🤌 Fast order ⚡">
-<meta property="og:image" content="assets/logo-wide.jpg">
+<meta property="og:description" content="تصميم بوسترات وبرزنتيشنز وتقارير وعلب منتجات وفيديوهات AI لطلبة كل الكليات · High quality 💯 Low cost 🤌 Fast order ⚡">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://medical-activity.github.io/">
+<meta property="og:site_name" content="Medical Activity">
+<meta property="og:image" content="https://medical-activity.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://medical-activity.github.io/assets/og.jpg">
+<link rel="canonical" href="https://medical-activity.github.io/">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1D2048">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -22,6 +30,7 @@
   --r-sm:8px; --r-md:14px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:"Readex Pro",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65}
 img,video{max-width:100%;height:auto;display:block}
@@ -339,6 +348,41 @@ footer .wrap.fcopy{display:block}
 .totop{position:fixed;bottom:88px;inset-inline-end:24px;z-index:29;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--glow-hi);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
 .totop svg{width:22px;height:22px}
+
+/* ---------- reviews ---------- */
+.reviews{padding:64px 0 40px;overflow:hidden}
+.rv-head{text-align:center}
+.rv-head .h2::after{inset-inline-start:calc(50% - 36px)}
+.rv-head .sub{margin-inline:auto}
+.marq{margin-top:30px;display:flex;flex-direction:column;gap:16px;direction:ltr}
+.mrow{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;gap:16px;width:max-content;padding:10px 0;animation:mq 60s linear infinite}
+.mrow.rev .mtrack{animation-direction:reverse;animation-duration:70s}
+.mrow:hover .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bub{flex:none;max-width:340px;background:#202C33;color:#E9EDEF;border:0;border-radius:16px 16px 4px 16px;padding:12px 16px 8px;text-align:right;cursor:zoom-in;box-shadow:0 8px 22px rgba(29,32,72,.22);font:inherit;transition:transform .2s}
+.bub:nth-child(3n+2){background:#005C4B;border-radius:16px 16px 16px 4px}
+.bub:hover{transform:translateY(-3px) rotate(-.6deg)}
+.bq{display:block;font-size:16px;line-height:1.6}
+.bm{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px;font-size:11.5px;color:#9FB2BC}
+.bm i{font-style:normal;background:rgba(255,255,255,.1);padding:1px 8px;border-radius:999px}
+.bm svg{width:18px;height:12px}
+@media (max-width:520px){.bub{max-width:260px}.bq{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.mrow{overflow-x:auto}.mtrack{animation:none}}
+/* ---------- order form ---------- */
+.oform{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--glow);position:relative;overflow:hidden}
+.oform::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--rainbow)}
+.oform h3{margin:0;font-size:24px}
+.fsub{margin:6px 0 18px;color:var(--muted)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.fg label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:500}
+.fg label.full{grid-column:1/-1}
+.fg input,.fg select,.fg textarea{font:inherit;font-size:15.5px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;transition:border-color .2s,box-shadow .2s;width:100%}
+.fg textarea{resize:vertical;min-height:84px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:#1E9BD7;box-shadow:0 0 0 4px rgba(30,155,215,.15);background:#fff}
+.ferr{color:#C62828;font-size:14.5px;margin:14px 0 0}
+.fsend{margin-top:18px;justify-content:center;padding:15px 30px;font-size:16.5px}
+@media (max-width:640px){.fg{grid-template-columns:1fr}.oform{padding:22px 18px}.fsend{width:100%}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .item.rv{opacity:1;transform:none}
@@ -353,6 +397,7 @@ footer .wrap.fcopy{display:block}
     <a class="brand" href="#"><img src="assets/icon-256.png" alt="" width="38" height="38"><span>Medical Activity</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#work" data-i18n="navWork"></a>
+      <a href="#reviews" data-i18n="navRev"></a>
       <a href="#order" data-i18n="navOrder"></a>
       <a href="#contact" data-i18n="navContact"></a>
     </nav>
@@ -390,6 +435,14 @@ footer .wrap.fcopy{display:block}
   </div>
 </section>
 
+<section id="reviews" class="reviews">
+  <div class="wrap rv-head">
+    <h2 class="h2" data-i18n="rvTitle"></h2>
+    <p class="sub" data-i18n="rvSub"></p>
+  </div>
+  <div class="marq" id="marq"></div>
+</section>
+
 <section id="order" style="padding-top:24px">
   <div class="wrap">
     <h2 class="h2" data-i18n="orderTitle"></h2>
@@ -398,6 +451,19 @@ footer .wrap.fcopy{display:block}
       <li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p></li>
       <li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span><h3 data-i18n="s3t"></h3><p data-i18n="s3p"></p></li>
     </ol>
+    <form class="oform" id="oform" novalidate>
+      <h3 data-i18n="fTitle"></h3>
+      <p class="fsub" data-i18n="fSub"></p>
+      <div class="fg">
+        <label><span data-i18n="fType"></span><select id="fType" required><option value="" data-i18n="fPick"></option><option data-ar="بوستر" data-en="Poster"></option><option data-ar="برزنتيشن" data-en="Presentation"></option><option data-ar="فيديو AI" data-en="AI video"></option><option data-ar="علبة منتج أو دواء" data-en="Product / medicine box"></option><option data-ar="ليبل" data-en="Label"></option><option data-ar="بروشور" data-en="Brochure"></option><option data-ar="تقرير أو بحث أو بوكلِت" data-en="Report / research / booklet"></option><option data-ar="فريم تصوير" data-en="Photo frame"></option><option data-ar="حاجة تانية" data-en="Something else"></option></select></label>
+        <label><span data-i18n="fFac"></span><input id="fFac" type="text" autocomplete="off" data-i18n-ph="fFacPh"></label>
+        <label><span data-i18n="fTopic"></span><input id="fTopic" type="text" required autocomplete="off" data-i18n-ph="fTopicPh"></label>
+        <label><span data-i18n="fDate"></span><input id="fDate" type="date"></label>
+        <label class="full"><span data-i18n="fNotes"></span><textarea id="fNotes" rows="3" data-i18n-ph="fNotesPh"></textarea></label>
+      </div>
+      <p class="ferr" id="ferr" role="alert" hidden data-i18n="fErr"></p>
+      <button class="btn btn-wa fsend" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span data-i18n="fSend"></span></button>
+    </form>
   </div>
 </section>
 
@@ -450,6 +516,8 @@ footer .wrap.fcopy{display:block}
 
 <script>
 const ITEMS = [{"type": "video", "cat": "videos", "slug": "patient-counseling", "en": "Patient counseling – explain, ask, confirm", "ar": "توعية المريض – اشرح، اسأل، اتأكد", "w": 640, "h": 360}, {"type": "video", "cat": "videos", "slug": "foundayo-ad", "en": "Foundayo character ad", "ar": "إعلان Foundayo بشخصية كرتونية", "w": 640, "h": 360}, {"type": "video", "cat": "videos", "slug": "liraglutide-moa", "en": "Liraglutide mechanism animation", "ar": "أنيميشن آلية عمل Liraglutide", "w": 640, "h": 360}, {"type": "video", "cat": "videos", "slug": "qtern-moa", "en": "Qtern dual action animation", "ar": "أنيميشن Qtern – الكلى والبنكرياس", "w": 640, "h": 360}, {"type": "video", "cat": "videos", "slug": "qtern-launch", "en": "Qtern product reveal", "ar": "إعلان إطلاق Qtern", "w": 640, "h": 360}, {"type": "image", "cat": "posters", "slug": "garlic", "en": "Allium sativum – garlic", "ar": "الثوم Allium sativum", "w": 640, "h": 961}, {"type": "image", "cat": "posters", "slug": "cholesterol", "en": "Cholesterol: pros and cons", "ar": "الكوليسترول: مميزاته وعيوبه", "w": 640, "h": 896}, {"type": "image", "cat": "posters", "slug": "calcium-phosphorus", "en": "Calcium, phosphorus and dental health", "ar": "الكالسيوم والفوسفور وصحة الأسنان", "w": 640, "h": 905}, {"type": "image", "cat": "posters", "slug": "autonomic-nervous-system", "en": "The autonomic nervous system", "ar": "الجهاز العصبي الذاتي", "w": 640, "h": 907}, {"type": "image", "cat": "posters", "slug": "adrenaline", "en": "Adrenaline drug infographic", "ar": "إنفوجرافيك الأدرينالين", "w": 374, "h": 794}, {"type": "image", "cat": "posters", "slug": "rosme", "en": "Rosmè rosemary oil", "ar": "زيت الروزماري Rosmè", "w": 560, "h": 1400}, {"type": "image", "cat": "posters", "slug": "quinazoline", "en": "Quinazoline", "ar": "الكينازولين", "w": 640, "h": 800}, {"type": "image", "cat": "posters", "slug": "gram-positive-negative", "en": "Gram-positive vs Gram-negative bacteria", "ar": "البكتيريا موجبة وسالبة الجرام", "w": 560, "h": 1400}, {"type": "image", "cat": "posters", "slug": "jasmine-phytochemistry", "en": "Jasmine – from blossom to body", "ar": "الياسمين – من الزهرة للجسم", "w": 560, "h": 1400}, {"type": "image", "cat": "posters", "slug": "antioxidant-herbs", "en": "Antioxidant herbs", "ar": "الأعشاب المضادة للأكسدة", "w": 640, "h": 905}, {"type": "image", "cat": "posters", "slug": "herbs-heart-health", "en": "Herbs for heart health", "ar": "أعشاب لصحة القلب", "w": 640, "h": 905}, {"type": "image", "cat": "presentations", "slug": "industrial-processes", "en": "Advanced industrial processes", "ar": "العمليات الصناعية المتقدمة", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "pharmacy-problem", "en": "The problem related to pharmacy field", "ar": "مشكلة في مجال الصيدلة", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "tumor-markers", "en": "Tumor markers – clinical case", "ar": "دلالات الأورام – حالة إكلينيكية", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "difficult-customer", "en": "Resolving an issue with an upset customer", "ar": "التعامل مع عميل غاضب", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "corporate-entrepreneurship", "en": "Corporate entrepreneurship – Google 20% time", "ar": "ريادة الأعمال المؤسسية – Google", "w": 640, "h": 360}, {"type": "image", "cat": "presentations", "slug": "nicotine-dependence", "en": "Nicotine dependence", "ar": "الاعتماد على النيكوتين", "w": 640, "h": 360}, {"type": "image", "cat": "packaging", "slug": "lume-1", "en": "Lume caffeine eye cream box", "ar": "علبة كريم العين Lume", "w": 640, "h": 905}, {"type": "image", "cat": "packaging", "slug": "lume-2", "en": "Lume eye cream box – second layout", "ar": "علبة Lume – تصميم تاني", "w": 640, "h": 905}, {"type": "image", "cat": "packaging", "slug": "rosme-toner", "en": "Rosmè facial toner box", "ar": "علبة تونر Rosmè", "w": 640, "h": 640}, {"type": "image", "cat": "packaging", "slug": "rosme-hair-oil", "en": "Rosmè hair oil box", "ar": "علبة زيت شعر Rosmè", "w": 640, "h": 640}, {"type": "image", "cat": "packaging", "slug": "rosme-massage-oil", "en": "Rosmè body massage oil box", "ar": "علبة زيت مساج Rosmè", "w": 640, "h": 640}, {"type": "image", "cat": "packaging", "slug": "thymora-mouthwash-250", "en": "Thymora mouthwash 250 ml box", "ar": "علبة غسول فم Thymora 250 مل", "w": 640, "h": 842}, {"type": "image", "cat": "packaging", "slug": "thymora-mouthwash-60", "en": "Thymora mouthwash 60 ml box", "ar": "علبة غسول فم Thymora 60 مل", "w": 640, "h": 830}, {"type": "image", "cat": "packaging", "slug": "thymora-shampoo", "en": "Thymora shampoo box", "ar": "علبة شامبو Thymora", "w": 640, "h": 788}, {"type": "image", "cat": "packaging", "slug": "thymora-syrup", "en": "Thymora herbal syrup box", "ar": "علبة شراب Thymora العشبي", "w": 640, "h": 784}, {"type": "image", "cat": "packaging", "slug": "paraclam", "en": "Paraclam capsules box", "ar": "علبة كبسولات Paraclam", "w": 640, "h": 737}, {"type": "image", "cat": "packaging", "slug": "passionflower-box", "en": "Passionflower herbal capsules box", "ar": "علبة كبسولات زهرة الآلام", "w": 640, "h": 679}, {"type": "image", "cat": "packaging", "slug": "chamomile-box", "en": "Chamomile herbal tea box", "ar": "علبة شاي البابونج", "w": 640, "h": 764}, {"type": "image", "cat": "packaging", "slug": "lemon-balm-box", "en": "Lemon balm herbal tea box", "ar": "علبة شاي الميليسا", "w": 640, "h": 679}, {"type": "image", "cat": "packaging", "slug": "valerian-box", "en": "Valerian herbal capsules box", "ar": "علبة كبسولات الفاليريان", "w": 640, "h": 679}, {"type": "image", "cat": "packaging", "slug": "black-seed-oil-box", "en": "Black seed oil capsules box", "ar": "علبة كبسولات زيت حبة البركة", "w": 640, "h": 514}, {"type": "image", "cat": "packaging", "slug": "guava-leaves-box", "en": "Guava leaves herbal tea box", "ar": "علبة شاي أوراق الجوافة", "w": 640, "h": 374}, {"type": "image", "cat": "packaging", "slug": "foundayo-box", "en": "Foundayo tablets box", "ar": "علبة أقراص Foundayo", "w": 640, "h": 740}, {"type": "image", "cat": "packaging", "slug": "velora-box", "en": "Velora sweet basil roll-on box", "ar": "علبة Velora رول أون الريحان", "w": 640, "h": 942}, {"type": "image", "cat": "brochures", "slug": "soliqua-outside", "en": "Soliqua brochure – outside", "ar": "بروشور Soliqua – الوجه الخارجي", "w": 640, "h": 453}, {"type": "image", "cat": "brochures", "slug": "soliqua-inside", "en": "Soliqua brochure – inside", "ar": "بروشور Soliqua – الوجه الداخلي", "w": 640, "h": 453}, {"type": "image", "cat": "brochures", "slug": "depression", "en": "Depression (MDD) brochure", "ar": "بروشور الاكتئاب", "w": 640, "h": 453}, {"type": "image", "cat": "reports", "slug": "isoquinoline-red", "en": "Isoquinoline – red cover", "ar": "غلاف Isoquinoline – أحمر", "w": 640, "h": 1022}, {"type": "image", "cat": "reports", "slug": "isoquinoline-blue", "en": "Isoquinoline – blue cover", "ar": "غلاف Isoquinoline – أزرق", "w": 640, "h": 1022}, {"type": "image", "cat": "reports", "slug": "pyridine", "en": "Pyridine", "ar": "غلاف Pyridine", "w": 640, "h": 1022}, {"type": "image", "cat": "reports", "slug": "diabetes-report", "en": "Diabetes mellitus educational report", "ar": "تقرير السكري التوعوي", "w": 640, "h": 828}, {"type": "image", "cat": "reports", "slug": "psa-case-study", "en": "PSA as a tumor marker – case study", "ar": "كيس ستادي PSA", "w": 640, "h": 1022}, {"type": "image", "cat": "frames", "slug": "qtern-frame", "en": "Qtern photo frame", "ar": "فريم تصوير Qtern", "w": 640, "h": 480}, {"type": "image", "cat": "frames", "slug": "foundayo-frame", "en": "Foundayo photo frame", "ar": "فريم تصوير Foundayo", "w": 640, "h": 480}, {"type": "image", "cat": "frames", "slug": "synjardy-frame-1", "en": "Synjardy photo frame", "ar": "فريم تصوير Synjardy", "w": 640, "h": 478}, {"type": "image", "cat": "frames", "slug": "synjardy-frame-2", "en": "Synjardy photo frame – playful", "ar": "فريم Synjardy – ستايل مرح", "w": 640, "h": 478}, {"type": "image", "cat": "labels", "slug": "caffeinex-label-1", "en": "CaffeinEx eye cream label", "ar": "ليبل كريم العين CaffeinEx", "w": 640, "h": 137}, {"type": "image", "cat": "labels", "slug": "caffeinex-label-2", "en": "CaffeinEx eye cream label, wide", "ar": "ليبل CaffeinEx – النسخة العريضة", "w": 640, "h": 213}, {"type": "image", "cat": "labels", "slug": "zestora-labels", "en": "Zestora product labels sheet", "ar": "ليبلات منتجات Zestora", "w": 640, "h": 905}, {"type": "image", "cat": "labels", "slug": "jasmine-candle", "en": "Jasmine candle label", "ar": "ليبل شمعة Jasmine", "w": 640, "h": 448}, {"type": "image", "cat": "labels", "slug": "jasmine-body-butter", "en": "Jasmine body butter label", "ar": "ليبل Jasmine Body Butter", "w": 640, "h": 345}];
+const REVIEWS=[{"id": "r01", "q": "حلو اوي", "c": "d"}, {"id": "r02", "q": "اه تمام الحمدلله ❤️❤️ تسلم ايدك ي كبير والله ❤️❤️", "c": ""}, {"id": "r03", "q": "على فكرة الديزاين بجد تحفة، انا اول مرة اجرب ابعت لحد يعمل ديزاين اصلا", "c": "d"}, {"id": "r04", "q": "تحفهه جدا تسلم ايدك والله", "c": "v"}, {"id": "r05", "q": "تحفه", "c": "v"}, {"id": "r06", "q": "جميل اوي تسلم ايدك بجد تحفه ❤️", "c": "b"}, {"id": "r07", "q": "هو دا تحفه عامه", "c": "d"}, {"id": "r08", "q": "السلام عليكم، هو حقيقي الشغل تحفهه والاسعار تحفه", "c": ""}, {"id": "r09", "q": "تحفهه تسلم ايدك بجد 😍", "c": "v"}, {"id": "r10", "q": "تحفه تحفه بجد 🤍", "c": "b"}, {"id": "r11", "q": "لا لا شكرا هو كده حلو اوي ما شاءالله", "c": "d"}, {"id": "r12", "q": "حلو اوي شكرا بجد", "c": "d"}, {"id": "r13", "q": "حلو اوي والله", "c": "d"}, {"id": "r14", "q": "تحفه بجددددد", "c": ""}, {"id": "r15", "q": "حلو اوي تسلم ايدك", "c": "d"}];
+
 const PHONE = "201012556453";
 const CATS = [
   ["all","كل الشغل","All work"],
@@ -463,7 +531,9 @@ const CATS = [
   ["labels","ليبلات","Labels"]
 ];
 const T = {
- ar:{navWork:"شغلنا",navOrder:"طريقة الطلب",navContact:"تواصل",
+ ar:{rvTitle:"قالوا عننا",rvSub:"رسايل حقيقية من عملائنا على واتساب. دوس على أي رسالة علشان تشوف الصورة الأصلية.",rvTag:"رسالة حقيقية من واتساب",
+  fTitle:"اطلب تصميمك دلوقتي",fSub:"املا البيانات دي، والطلب هيوصلنا على واتساب مكتوب جاهز.",fType:"نوع الشغل *",fPick:"اختار…",fFac:"الكلية / الجامعة",fFacPh:"مثلاً: صيدلة – جامعة المنصورة الجديدة",fTopic:"المادة أو الموضوع *",fTopicPh:"مثلاً: بوستر عن الأنسولين",fDate:"ميعاد التسليم",fNotes:"تفاصيل إضافية",fNotesPh:"المقاس، اسم الدكتور، عدد السلايدات، أي ملاحظات…",fErr:"اختار نوع الشغل واكتب الموضوع علشان نقدر نبدأ.",fSend:"ابعت الطلب على واتساب",
+  fMsg:["أهلاً Medical Activity 👋","عايز أطلب: ","الكلية: ","الموضوع: ","ميعاد التسليم: ","تفاصيل: "],navWork:"شغلنا",navOrder:"طريقة الطلب",navRev:"آراء العملاء",navContact:"تواصل",
   lede:"بنصمّم أنشطة ومشاريع وأبحاث لطلبة كل الكليات: بوسترات، برزنتيشنز، تقارير، علب منتجات، ليبلات، بروشورات وفيديوهات AI.",
   ctaWa:"اطلب على واتساب",ctaCall:"اتصل بينا",grpLink:"انضم لجروب الواتساب وتابع الشغل الجديد",grpBtn:"انضم لجروب الواتساب",follow:"تابعنا على",zoomHint:"اضغط على الصورة علشان تكبّرها",top:"لأعلى الصفحة",
   workTitle:"شغلنا",workSub:"{n} نموذج من شغل اتسلّم فعلاً. دوس على أي تصميم علشان تشوفه كبير.",
@@ -474,7 +544,9 @@ const T = {
   cTitle:"عندك نشاط أو مشروع؟",cSub:"كلّمنا واتساب أو اتصل، وابعت تفاصيل المطلوب.",
   close:"إغلاق",prev:"السابق",next:"التالي",fullSize:"افتح بالحجم الكامل",orderLike:"عايز تصميم زي ده",
   waMsg:"أهلاً Medical Activity، عايز أطلب تصميم",waLike:"أهلاً Medical Activity، عايز تصميم زي: ",lang:"English"},
- en:{navWork:"Work",navOrder:"How to order",navContact:"Contact",
+ en:{rvTitle:"What our clients say",rvSub:"Real WhatsApp messages from our clients. Tap any message to see the original screenshot.",rvTag:"Real WhatsApp message",
+  fTitle:"Order your design now",fSub:"Fill this in and your order reaches us on WhatsApp, ready to send.",fType:"Type of work *",fPick:"Choose…",fFac:"Faculty / university",fFacPh:"e.g. Pharmacy – New Mansoura University",fTopic:"Course or topic *",fTopicPh:"e.g. a poster about insulin",fDate:"Deadline",fNotes:"More details",fNotesPh:"Size, doctor's name, number of slides, any notes…",fErr:"Choose the type of work and write the topic so we can start.",fSend:"Send order on WhatsApp",
+  fMsg:["Hi Medical Activity 👋","I'd like to order: ","Faculty: ","Topic: ","Deadline: ","Details: "],navWork:"Work",navOrder:"How to order",navRev:"Reviews",navContact:"Contact",
   lede:"We design activities, projects and research for students of every faculty: posters, presentations, reports, product boxes, labels, brochures and AI videos.",
   ctaWa:"Order on WhatsApp",ctaCall:"Call us",grpLink:"Join our WhatsApp group to see new work",grpBtn:"Join our WhatsApp group",follow:"Follow us on",zoomHint:"Tap the image to zoom in",top:"Back to top",
   workTitle:"Our work",workSub:"{n} pieces we have delivered. Tap any design to see it full size.",
@@ -533,24 +605,24 @@ function setLang(l){
   document.querySelectorAll("[data-i18n-aria]").forEach(el=>el.setAttribute("aria-label",d[el.dataset.i18nAria]));
   document.querySelectorAll("[data-wa]").forEach(el=>el.href=wa(d.waMsg));
   const lb=$("#lang");lb.textContent=d.lang;lb.lang=l==="ar"?"en":"ar";
-  renderChips();renderGrid();
+  renderChips();renderGrid();renderReviews();fillForm();
   if($("#lb").open)showLb();
   try{localStorage.setItem("ma-lang",l)}catch(e){}
 }
 function openLb(i){
-  view=ITEMS.map((x,k)=>k).filter(k=>filter==="all"||ITEMS[k].cat===filter);
-  cur=Math.max(0,view.indexOf(i));
+  view=ITEMS.filter(x=>filter==="all"||x.cat===filter);
+  cur=Math.max(0,view.indexOf(ITEMS[i]));
   const lb=$("#lb");if(!lb.open)lb.showModal();showLb();
 }
 function showLb(){
-  const it=ITEMS[view[cur]],d=T[lang],slot=$("#lbSlot");
-  const title=lang==="ar"?it.ar:it.en;
+  const it=view[cur],d=T[lang],slot=$("#lbSlot");
+  const title=it.review?it.q:(lang==="ar"?it.ar:it.en);
   slot.innerHTML=it.type==="video"
     ?'<video src="assets/video/'+it.slug+'.mp4" poster="assets/thumb/'+it.slug+'.jpg" controls autoplay playsinline></video>'
-    :'<img src="assets/full/'+it.slug+'.jpg" alt="'+title.replace(/"/g,"&quot;")+'">';
-  $("#lbTitle").textContent=title;$("#lbCat").textContent=catName(it.cat);
+    :'<img src="'+(it.src||'assets/full/'+it.slug+'.jpg')+'" alt="'+title.replace(/"/g,"&quot;")+'">';
+  $("#lbTitle").textContent=title;$("#lbCat").textContent=it.review?d.rvTag:catName(it.cat);$("#lbWa").hidden=!!it.review;
   $("#lbCount").textContent=(cur+1)+" / "+view.length;
-  $("#lbFull").href=it.type==="video"?"assets/video/"+it.slug+".mp4":"assets/full/"+it.slug+".jpg";
+  $("#lbFull").href=it.src||(it.type==="video"?"assets/video/"+it.slug+".mp4":"assets/full/"+it.slug+".jpg");
   $("#lbWa").href=wa(d.waLike+it.en);
   const multi=view.length>1;$("#lbPrev").hidden=!multi;$("#lbNext").hidden=!multi;
   const m=$("#lbMedia");m.classList.remove("zoom");m.scrollTop=0;$("#lbHint").hidden=it.type==="video";
@@ -575,7 +647,40 @@ function watch(){if(!io){document.querySelectorAll(".item").forEach(x=>x.classLi
   document.querySelectorAll(".col").forEach(col=>[...col.children].forEach((el,k)=>{if(!el.classList.contains("in")){el.classList.add("rv");el.style.transitionDelay=(k%3)*0.05+"s";io.observe(el)}}))}
 
 const tt=$("#totop");addEventListener("scroll",()=>{tt.classList.toggle("show",scrollY>900)},{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:"smooth"});
-if("IntersectionObserver" in window){const nl=[...document.querySelectorAll(".nav a")];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});["work","order","contact"].forEach(id=>so.observe(document.getElementById(id)))}
+if("IntersectionObserver" in window){const nl=[...document.querySelectorAll(".nav a")];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});["work","reviews","order","contact"].forEach(id=>so.observe(document.getElementById(id)))}
+
+const TAGS={d:["على تصميم","On a design"],v:["على فيديو AI","On an AI video"],b:["على بوكلِت","On a booklet"]};
+function renderReviews(){
+  const d=T[lang],m=$("#marq");m.innerHTML="";
+  const half=Math.ceil(REVIEWS.length/2),rowsR=[REVIEWS.slice(0,half),REVIEWS.slice(half)];
+  rowsR.forEach((list,ri)=>{
+    const row=document.createElement("div");row.className="mrow"+(ri?" rev":"");
+    const track=document.createElement("div");track.className="mtrack";
+    [...list,...list].forEach((r,k)=>{
+      const b=document.createElement("button");b.type="button";b.className="bub";if(k>=list.length)b.setAttribute("aria-hidden","true"),b.tabIndex=-1;
+      b.innerHTML='<span class="bq" dir="rtl">'+r.q+'</span><span class="bm">'+(r.c?'<i>'+TAGS[r.c][lang==="ar"?0:1]+'</i>':'')+'<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3 3L11 2M7 9.5l1 0.8L16 2" fill="none" stroke="#53BDEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      b.onclick=()=>{view=REVIEWS.map(x=>({type:"image",review:true,q:x.q,src:"assets/reviews/"+x.id+".jpg"}));cur=REVIEWS.indexOf(r);const lb=$("#lb");if(!lb.open)lb.showModal();showLb()};
+      track.appendChild(b);
+    });
+    row.appendChild(track);m.appendChild(row);
+  });
+}
+function fillForm(){
+  const d=T[lang];
+  document.querySelectorAll("#fType option[data-ar]").forEach(o=>o.textContent=lang==="ar"?o.dataset.ar:o.dataset.en);
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=d[el.dataset.i18nPh]);
+}
+$("#oform").addEventListener("submit",e=>{
+  e.preventDefault();const d=T[lang],sel=$("#fType"),opt=sel.options[sel.selectedIndex];
+  const type=opt&&opt.dataset.ar?(lang==="ar"?opt.dataset.ar:opt.dataset.en):"",topic=$("#fTopic").value.trim();
+  if(!type||!topic){$("#ferr").hidden=false;(type?$("#fTopic"):sel).focus();return}
+  $("#ferr").hidden=true;
+  const L=d.fMsg,lines=[L[0],L[1]+type];
+  const fac=$("#fFac").value.trim(),date=$("#fDate").value,notes=$("#fNotes").value.trim();
+  if(fac)lines.push(L[2]+fac);lines.push(L[3]+topic);if(date)lines.push(L[4]+date);if(notes)lines.push(L[5]+notes);
+  open(wa(lines.join("\n")),"_blank","noopener");
+});
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 let saved="ar";try{saved=localStorage.getItem("ma-lang")||"ar"}catch(e){}
 setLang(saved==="en"?"en":"ar");
 </script>
