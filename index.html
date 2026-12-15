@@ -397,10 +397,13 @@ footer .wrap.fcopy{display:block}
   .js .item.rv{opacity:1;transform:none}
 }
 
-.work .h2.rbt{font-size:clamp(42px,6.6vw,72px);font-weight:700;line-height:1.15;letter-spacing:0;padding:0 .12em 16px;background:linear-gradient(90deg,#E8412C,#F28C28,#F5C518,#2DB37A,#1E9BD7,#7A3FC1,#E8412C,#F28C28,#F5C518,#2DB37A,#1E9BD7,#7A3FC1,#E8412C);background-size:200% 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 6px 16px rgba(122,63,193,.20))}
-.work .h2.rbt::after{width:88px;height:6px;inset-inline-start:calc(50% - 44px);bottom:0}
-.work .h2.rbt + .sub{margin-top:10px}
-@media (prefers-reduced-motion:no-preference){.work .h2.rbt{animation:flow 7s linear infinite}}
+.h2.rbt{font-size:clamp(42px,6.6vw,72px);font-weight:700;line-height:1.15;letter-spacing:0;padding:0 .12em 16px;background:linear-gradient(90deg,#E8412C,#F28C28,#F5C518,#2DB37A,#1E9BD7,#7A3FC1,#E8412C,#F28C28,#F5C518,#2DB37A,#1E9BD7,#7A3FC1,#E8412C);background-size:200% 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 6px 16px rgba(122,63,193,.20))}
+.h2.rbt::after{width:88px;height:6px;inset-inline-start:calc(50% - 44px);bottom:0}
+.h2.rbt + .sub{margin-top:10px}
+.h2.rbt:not([data-i18n="workTitle"]){font-size:clamp(32px,4.6vw,48px)}
+#reviews .wrap,#order>.wrap>.h2.rbt{text-align:center}
+#order>.wrap>.h2.rbt{display:block;width:max-content;margin-inline:auto}
+@media (prefers-reduced-motion:no-preference){.h2.rbt{animation:flow 7s linear infinite}}
 </style>
 </head>
 <body>
@@ -450,7 +453,7 @@ footer .wrap.fcopy{display:block}
 
 <section id="reviews" class="reviews">
   <div class="wrap rv-head">
-    <h2 class="h2" data-i18n="rvTitle"></h2>
+    <h2 class="h2 rbt" data-i18n="rvTitle"></h2>
     <p class="sub" data-i18n="rvSub"></p>
   </div>
   <div class="marq" id="marq"></div>
@@ -458,7 +461,7 @@ footer .wrap.fcopy{display:block}
 
 <section id="order" style="padding-top:24px">
   <div class="wrap">
-    <h2 class="h2" data-i18n="orderTitle"></h2>
+    <h2 class="h2 rbt" data-i18n="orderTitle"></h2>
     <ol class="steps">
       <li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><h3 data-i18n="s1t"></h3><p data-i18n="s1p"></p></li>
       <li><span class="sic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p></li>
@@ -471,7 +474,7 @@ footer .wrap.fcopy{display:block}
         <label><span data-i18n="fType"></span><select id="fType" required><option value="" data-i18n="fPick"></option><option data-ar="بوستر" data-en="Poster"></option><option data-ar="فلاير" data-en="Flyer"></option><option data-ar="برزنتيشن" data-en="Presentation"></option><option data-ar="فيديو AI" data-en="AI video"></option><option data-ar="علبة منتج أو دواء" data-en="Product / medicine box"></option><option data-ar="ليبل" data-en="Label"></option><option data-ar="بروشور" data-en="Brochure"></option><option data-ar="تقرير أو بحث أو بوكلِت" data-en="Report / research / booklet"></option><option data-ar="فريم تصوير" data-en="Photo frame"></option><option data-ar="حاجة تانية" data-en="Something else"></option></select></label>
         <label><span data-i18n="fFac"></span><input id="fFac" type="text" autocomplete="off" data-i18n-ph="fFacPh"></label>
         <label><span data-i18n="fTopic"></span><input id="fTopic" type="text" required autocomplete="off" data-i18n-ph="fTopicPh"></label>
-        <label><span data-i18n="fDate"></span><input id="fDate" type="date"></label>
+        <label><span data-i18n="fDate"></span><input id="fDate" type="text" autocomplete="off" data-i18n-ph="fDatePh"></label>
         <label class="full"><span data-i18n="fNotes"></span><textarea id="fNotes" rows="3" data-i18n-ph="fNotesPh"></textarea></label>
       </div>
       <p class="ferr" id="ferr" role="alert" hidden data-i18n="fErr"></p>
@@ -499,7 +502,7 @@ footer .wrap.fcopy{display:block}
 <footer>
   <div class="wrap fgrid">
     <div class="fbrand"><img src="assets/icon-256.png" alt="" width="44" height="44"><div><b>Medical Activity</b><span>Design &amp; Graphic Studio</span><span dir="ltr" class="fslog">High quality 💯 Low cost 🤌 Fast order ⚡</span></div></div>
-    <nav class="flinks" aria-label="Footer"><a href="#work" data-i18n="navWork"></a><a href="#order" data-i18n="navOrder"></a><a href="#contact" data-i18n="navContact"></a><a href="https://chat.whatsapp.com/Jyv24pdDANGLgZLfHRJaxc" target="_blank" rel="noopener" data-i18n="grpBtn"></a></nav>
+    <nav class="flinks" aria-label="Footer"><a href="#work" data-i18n="navWork"></a><a href="#reviews" data-i18n="navRev"></a><a href="#order" data-i18n="navOrder"></a><a href="#contact" data-i18n="navContact"></a><a href="https://chat.whatsapp.com/Jyv24pdDANGLgZLfHRJaxc" target="_blank" rel="noopener" data-i18n="grpBtn"></a></nav>
     <div class="fcontact"><a class="fnum" href="tel:+201012556453" dir="ltr">010 1255 6453</a><div class="soc soc-foot"><a href="https://www.instagram.com/medical__activity/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/19QJka6Sab/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a></div></div>
   </div>
   <div class="wrap fcopy"><span>© 2026 Medical Activity – Design &amp; Graphic Studio</span></div>
@@ -546,7 +549,7 @@ const CATS = [
 ];
 const T = {
  ar:{rvTitle:"قالوا عننا",rvSub:"رسايل حقيقية من عملائنا على واتساب. دوس على أي رسالة علشان تشوف الصورة الأصلية.",rvTag:"رسالة حقيقية من واتساب",
-  fTitle:"اطلب تصميمك دلوقتي",fSub:"املا البيانات دي، والطلب هيوصلنا على واتساب مكتوب جاهز.",fType:"نوع الشغل *",fPick:"اختار…",fFac:"الكلية / الجامعة",fFacPh:"مثلاً: صيدلة – جامعة المنصورة الجديدة",fTopic:"المادة أو الموضوع *",fTopicPh:"مثلاً: بوستر عن الأنسولين",fDate:"ميعاد التسليم",fNotes:"تفاصيل إضافية",fNotesPh:"المقاس، اسم الدكتور، عدد السلايدات، أي ملاحظات…",fErr:"اختار نوع الشغل واكتب الموضوع علشان نقدر نبدأ.",fSend:"ابعت الطلب على واتساب",
+  fTitle:"اطلب تصميمك دلوقتي",fSub:"املا البيانات دي، والطلب هيوصلنا على واتساب مكتوب جاهز.",fType:"نوع الشغل *",fPick:"اختار…",fFac:"الكلية / الجامعة",fFacPh:"مثلاً: صيدلة – جامعة المنصورة الجديدة",fTopic:"المادة أو الموضوع *",fTopicPh:"مثلاً: بوستر عن الأنسولين",fDate:"ميعاد التسليم",fDatePh:"مثلاً: يوم الخميس الجاي",fNotes:"تفاصيل إضافية",fNotesPh:"المقاس، اسم الدكتور، عدد السلايدات، أي ملاحظات…",fErr:"اختار نوع الشغل واكتب الموضوع علشان نقدر نبدأ.",fSend:"ابعت الطلب على واتساب",
   fMsg:["أهلاً Medical Activity 👋","عايز أطلب: ","الكلية: ","الموضوع: ","ميعاد التسليم: ","تفاصيل: "],navWork:"شغلنا",navOrder:"طريقة الطلب",navRev:"آراء العملاء",navContact:"تواصل",
   lede:"بنصمّم أنشطة ومشاريع وأبحاث لطلبة كل الكليات: بوسترات، فلايرز، برزنتيشنز، تقارير، علب منتجات، ليبلات، بروشورات وفيديوهات AI.",
   ctaWa:"اطلب على واتساب",ctaCall:"اتصل بينا",grpLink:"انضم لجروب الواتساب وتابع الشغل الجديد",grpBtn:"انضم لجروب الواتساب",follow:"تابعنا على",zoomHint:"اضغط على الصورة علشان تكبّرها",top:"لأعلى الصفحة",
@@ -559,7 +562,7 @@ const T = {
   close:"إغلاق",prev:"السابق",next:"التالي",fullSize:"افتح بالحجم الكامل",orderLike:"عايز تصميم زي ده",
   waMsg:"أهلاً Medical Activity، عايز أطلب تصميم",waLike:"أهلاً Medical Activity، عايز تصميم زي: ",lang:"English"},
  en:{rvTitle:"What our clients say",rvSub:"Real WhatsApp messages from our clients. Tap any message to see the original screenshot.",rvTag:"Real WhatsApp message",
-  fTitle:"Order your design now",fSub:"Fill this in and your order reaches us on WhatsApp, ready to send.",fType:"Type of work *",fPick:"Choose…",fFac:"Faculty / university",fFacPh:"e.g. Pharmacy – New Mansoura University",fTopic:"Course or topic *",fTopicPh:"e.g. a poster about insulin",fDate:"Deadline",fNotes:"More details",fNotesPh:"Size, doctor's name, number of slides, any notes…",fErr:"Choose the type of work and write the topic so we can start.",fSend:"Send order on WhatsApp",
+  fTitle:"Order your design now",fSub:"Fill this in and your order reaches us on WhatsApp, ready to send.",fType:"Type of work *",fPick:"Choose…",fFac:"Faculty / university",fFacPh:"e.g. Pharmacy – New Mansoura University",fTopic:"Course or topic *",fTopicPh:"e.g. a poster about insulin",fDate:"Deadline",fDatePh:"e.g. next Thursday",fNotes:"More details",fNotesPh:"Size, doctor's name, number of slides, any notes…",fErr:"Choose the type of work and write the topic so we can start.",fSend:"Send order on WhatsApp",
   fMsg:["Hi Medical Activity 👋","I'd like to order: ","Faculty: ","Topic: ","Deadline: ","Details: "],navWork:"Work",navOrder:"How to order",navRev:"Reviews",navContact:"Contact",
   lede:"We design activities, projects and research for students of every faculty: posters, flyers, presentations, reports, product boxes, labels, brochures and AI videos.",
   ctaWa:"Order on WhatsApp",ctaCall:"Call us",grpLink:"Join our WhatsApp group to see new work",grpBtn:"Join our WhatsApp group",follow:"Follow us on",zoomHint:"Tap the image to zoom in",top:"Back to top",
