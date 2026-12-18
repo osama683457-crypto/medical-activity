@@ -1,4 +1,9 @@
 {
- "promo": true,
- "pct": 20
+ "promo": false,
+ "pct": 20,
+ "text": "🎉 خصم 20% على كل الطلبات بمناسبة إطلاق الموقع",
+ "short": "🎉 خصم 20% بمناسبة الإطلاق",
+ "en": "🎉 20% off every order to celebrate our launch",
+ "btn": "اطلب دلوقتي",
+ "wa": "خصم الإطلاق 20%"
 }

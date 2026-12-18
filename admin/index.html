@@ -86,6 +86,10 @@ dialog::backdrop{background:rgba(20,22,50,.55)}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .switch{display:flex;align-items:center;gap:12px;font-weight:500;cursor:pointer;margin-top:6px}
 .switch input{width:22px;height:22px;accent-color:var(--green)}
+.pv{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;text-align:center;flex-wrap:wrap;margin-top:6px}
+.pv b{background:#fff;color:var(--ink);border-radius:99px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.pv.m{max-width:360px;font-size:12.5px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.pv .pct{display:inline-block;font-weight:700;padding:0 8px;border-radius:99px;background:var(--rain);direction:ltr;margin:0 2px}
 .rv{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
 .rv img{width:64px;height:96px;object-fit:cover;object-position:top;border-radius:8px;background:#EEF0F7}
 .toast{position:fixed;left:50%;bottom:90px;translate:-50% 10px;background:#111433;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:60;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100vw - 30px);text-align:center}
@@ -153,9 +157,23 @@ body.haspend .toast{bottom:150px}
         <h2>شريط الخصم</h2>
         <p class="muted small">الشريط اللي فوق الموقع، والسطر اللي بيتضاف لرسايل الواتساب.</p>
         <label class="switch"><input type="checkbox" id="pOn"> الشريط ظاهر على الموقع</label>
-        <label for="pPct">نسبة الخصم</label>
-        <div style="display:flex;align-items:center;gap:8px;max-width:180px"><input id="pPct" type="number" min="5" max="90" step="5" dir="ltr"><b>%</b></div>
-        <p class="hint">الكلام اللي هيظهر: «🎉 خصم <b id="pPrev">20</b>% على كل الطلبات بمناسبة إطلاق الموقع»</p>
+        <p class="muted small" style="margin-top:14px">شكل الشريط دلوقتي:</p>
+        <div class="pv"><span id="pvL"></span><b id="pvB"></b></div>
+        <p class="muted small" style="margin:8px 0 0">على الموبايل:</p>
+        <div class="pv m"><span id="pvS"></span><b id="pvB2"></b></div>
+        <label for="pText">الكلام اللي على الشريط</label>
+        <input id="pText" type="text" maxlength="90" data-k="text">
+        <p class="hint">أي رقم جنبه % (زي 20%) بيتلوّن لوحده.</p>
+        <label for="pShort">نسخة أقصر للموبايل <span class="muted small">(اختياري)</span></label>
+        <input id="pShort" type="text" maxlength="40" data-k="short">
+        <p class="hint">الموبايل مساحته صغيرة، فالأحسن تكون حوالي ٢٥ حرف. لو سبتها فاضية هيظهر الكلام اللي فوق.</p>
+        <label for="pBtn">كلمة الزرار</label>
+        <input id="pBtn" type="text" maxlength="20" data-k="btn">
+        <label for="pWa">السطر اللي بيتضاف لرسايل الواتساب</label>
+        <input id="pWa" type="text" maxlength="60" data-k="wa">
+        <p class="hint">بيتكتب في آخر أي طلب يتبعتلك من الموقع، علشان تعرف إن العميل جاي على العرض.</p>
+        <label for="pEn">الكلام بالإنجليزي <span class="muted small">(لما الزائر يحوّل الموقع English)</span></label>
+        <input id="pEn" type="text" maxlength="90" dir="ltr" data-k="en">
       </div>
     </div>
   </section>
@@ -327,9 +345,13 @@ function renderReviews(){
         el("button",{class:"ib del",type:"button","aria-label":"مسح",onclick:()=>confirmDo("تمسح الرأي ده؟","«"+r.q+"»",()=>{reviews.splice(i,1);const p="assets/reviews/"+r.id+".jpg";if(newFiles.has(p))newFiles.delete(p);else delPaths.add(p);renderReviews();renderPend()})},"🗑"))))});
   if(!reviews.length)box.append(el("div",{class:"empty",text:"مفيش آراء لسه."}));
 }
-function renderPromo(){$("#pOn").checked=!!settings.promo;$("#pPct").value=settings.pct||20;$("#pPrev").textContent=settings.pct||20}
+const PDEF={text:"🎉 خصم 20% على كل الطلبات بمناسبة إطلاق الموقع",short:"🎉 خصم 20% بمناسبة الإطلاق",en:"🎉 20% off every order to celebrate our launch",btn:"اطلب دلوقتي",wa:"خصم الإطلاق 20%"};
+function pill(s){const d=document.createElement("span");d.textContent=s||"";return d.innerHTML.replace(/(\d+\s?%|%\s?\d+)/,'<span class="pct">$1</span>')}
+function promoPreview(){$("#pvL").innerHTML=pill(settings.text);$("#pvS").innerHTML=pill(settings.short||settings.text);$("#pvB").textContent=$("#pvB2").textContent=settings.btn||PDEF.btn}
+function renderPromo(){for(const k in PDEF)if(settings[k]==null)settings[k]=PDEF[k];if(orig.settings&&!JSON.parse(orig.settings).text){orig.settings=JSON.stringify(settings)}
+  $("#pOn").checked=!!settings.promo;document.querySelectorAll("#t-promo input[data-k]").forEach(i=>i.value=settings[i.dataset.k]||"");promoPreview()}
 $("#pOn").onchange=()=>{settings={...settings,promo:$("#pOn").checked};renderPend()};
-$("#pPct").oninput=()=>{const v=Math.round(+$("#pPct").value);if(v>=1&&v<=99){settings={...settings,pct:v};$("#pPrev").textContent=v;renderPend()}};
+document.querySelectorAll("#t-promo input[data-k]").forEach(i=>i.oninput=()=>{const k=i.dataset.k;let v=clean(i.value);if(!v&&k!=="short"&&k!=="en")v="";settings={...settings,[k]:v};promoPreview();renderPend()});
 
 /* ---------- pending ---------- */
 function changes(){
@@ -443,6 +465,7 @@ function sitemap(){const U=SITE;const s=['<?xml version="1.0" encoding="UTF-8"?>
   for(const x of items){const u=U+(x.type==="image"?"assets/full/"+x.slug+".jpg":x.type==="deck"?"assets/full/"+x.slug+"-01.jpg":"assets/thumb/"+x.slug+".jpg");s.push("<image:image><image:loc>"+u.replace(/&/g,"&amp;")+"</image:loc></image:image>")}
   s.push("</url>","</urlset>");return s.join("\n")}
 $("#pub").onclick=async()=>{
+  if(settings.promo&&(!settings.text||!settings.wa)){toast("اكتب كلام الشريط وسطر الواتساب الأول");document.querySelector('.tab[data-tab=promo]').click();return}
   const dlg=$("#dPub"),bar=$("#pBar"),pe=$("#pErr");$("#pT").textContent="بينشر…";$("#pP").textContent="متقفلش الصفحة لحد ما يخلص.";pe.hidden=true;$("#pFoot").hidden=true;bar.style.width="3%";dlg.showModal();
   const set=f=>bar.style.width=Math.max(3,Math.round(f*100))+"%";
   try{
